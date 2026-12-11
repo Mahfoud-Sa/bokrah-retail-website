@@ -1,22 +1,28 @@
 # Bokrah Retail Website & Landing Page
 
-Official modern landing page and release distribution portal for **Bokrah Retail** desktop application.
+Official Next.js (App Router + TypeScript) landing page, release distribution portal, and privacy policy for **Bokrah Retail**.
 
 ## Features
-- **Modern, Responsive Design**: Built with high-performance semantic HTML5, modern CSS3 (custom properties, responsive flexbox & grid), and vanilla JavaScript.
-- **Direct Installer Download Links**: One-click download buttons for official Windows installer (`.exe`), portable edition (`.zip`), and mobile preview packages.
-- **Dynamic Release Discovery**: Client-side integration with GitHub Releases API that automatically retrieves the latest release tag, download asset URL, and file size.
-- **Bilingual & RTL Support**: Seamless toggle between English and Arabic with native Right-to-Left (RTL) typography.
-- **Interactive Product Showcase**: Realistic desktop POS and inventory mockup with real-time cashier UI preview.
-- **System Requirements & FAQ**: Detailed hardware specifications, installation guide, and FAQ accordion.
+- **Next.js App Router & TypeScript**: Modular React architecture with shared layout, navigation, and metadata.
+- **Cached Server-Side GitHub Releases**: Fetches official releases from `Mahfoud-Sa/bokrahRetail` on the server with ISR caching (`revalidate: 300`) and built-in fallback data.
+- **Bilingual & RTL Support**: Instant English ↔ Arabic switching (`LanguageProvider`) with automatic `lang`/`dir` updates and `localStorage` persistence.
+- **Legacy URL Redirects**: Permanent redirects from `/index.html`, `/releases.html`, and `/privacy-policy.html` to `/`, `/releases`, and `/privacy-policy`.
+- **Interactive Product Showcase & FAQ**: Desktop POS mockup, system requirements, and interactive FAQ accordion.
 
-## Local Development & Preview
-To preview the website locally:
+## Routes
+- `/` — Landing page & download center
+- `/releases` — Official release archive & version history
+- `/privacy-policy` — Google Play & Windows privacy policy
+
+## Local Development
 ```bash
-# Using python:
-python -m http.server 8080
-
-# Or using Node:
-npx serve .
+npm install
+npm run dev
 ```
-Then navigate to `http://localhost:8080`.
+Then open `http://localhost:3000`.
+
+## Production Build
+```bash
+npm run build
+npm run start
+```
